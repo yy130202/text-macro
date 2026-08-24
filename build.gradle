@@ -5,6 +5,7 @@ plugins {
 
 group = 'io.github.textmacro'
 version = '1.0.0'
+archivesBaseName = 'yy-kouzi'
 
 repositories {
     mavenCentral()

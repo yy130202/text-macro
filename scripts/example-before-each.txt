@@ -1,0 +1,4 @@
+# 每条消息前按Tab键切换输入框的示例脚本
+# This script presses Tab before each message
+
+key=TAB

@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-set "APP_JAR=%~dp0build\libs\text-macro-1.0.0-all.jar"
+set "APP_JAR=%~dp0build\libs\yy-kouzi-1.0.0-all.jar"
 set "APP_JAVA="
 
 for %%I in (javaw.exe) do set "APP_JAVA=%%~$PATH:I"

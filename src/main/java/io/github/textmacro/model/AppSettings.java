@@ -1,5 +1,7 @@
 package io.github.textmacro.model;
 
+import io.github.textmacro.automation.script.Script;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -25,6 +27,10 @@ public final class AppSettings {
     private String uiLanguage = "zh-CN";
     private AntiSpamSettings antiSpamSettings = new AntiSpamSettings();
     private SendingMode sendingMode = SendingMode.CLIPBOARD;
+    private boolean disclaimerAccepted = false;
+    private Script startScript = null;
+    private Script beforeEachScript = null;
+    private Script endScript = null;
 
     public SendMode mode() {
         return mode;
@@ -128,5 +134,56 @@ public final class AppSettings {
 
     public void setSendingMode(SendingMode sendingMode) {
         this.sendingMode = sendingMode == null ? SendingMode.CLIPBOARD : sendingMode;
+    }
+
+    public boolean disclaimerAccepted() {
+        return disclaimerAccepted;
+    }
+
+    public void setDisclaimerAccepted(boolean disclaimerAccepted) {
+        this.disclaimerAccepted = disclaimerAccepted;
+    }
+
+    public Script startScript() {
+        return startScript;
+    }
+
+    public void setStartScript(Script startScript) {
+        this.startScript = startScript;
+    }
+
+    public Script beforeEachScript() {
+        return beforeEachScript;
+    }
+
+    public void setBeforeEachScript(Script beforeEachScript) {
+        this.beforeEachScript = beforeEachScript;
+    }
+
+    public Script endScript() {
+        return endScript;
+    }
+
+    public void setEndScript(Script endScript) {
+        this.endScript = endScript;
+    }
+
+    public AppSettings withDisclaimerAccepted(boolean accepted) {
+        AppSettings copy = new AppSettings();
+        copy.mode = this.mode;
+        copy.fixedText = this.fixedText;
+        copy.entries = new ArrayList<>(this.entries);
+        copy.intervalMillis = this.intervalMillis;
+        copy.minimizeOnStart = this.minimizeOnStart;
+        copy.restoreClipboard = this.restoreClipboard;
+        copy.showStartWarning = this.showStartWarning;
+        copy.uiLanguage = this.uiLanguage;
+        copy.antiSpamSettings = this.antiSpamSettings;
+        copy.sendingMode = this.sendingMode;
+        copy.disclaimerAccepted = accepted;
+        copy.startScript = this.startScript;
+        copy.beforeEachScript = this.beforeEachScript;
+        copy.endScript = this.endScript;
+        return copy;
     }
 }

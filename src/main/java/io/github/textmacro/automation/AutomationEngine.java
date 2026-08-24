@@ -1,5 +1,6 @@
 package io.github.textmacro.automation;
 
+import io.github.textmacro.automation.script.Script;
 import io.github.textmacro.model.MessageSource;
 import io.github.textmacro.model.MessageSources;
 import io.github.textmacro.model.SendPlan;
@@ -92,6 +93,17 @@ public final class AutomationEngine implements AutoCloseable {
         }
 
         listenerSnapshot.onStateChanged(countdownSeconds > 0 ? State.COUNTDOWN : State.RUNNING);
+
+        // 执行开始脚本
+        if (plan.startScript() != null && !plan.startScript().isEmpty()) {
+            try {
+                plan.startScript().execute();
+            } catch (Exception e) {
+                System.err.println("开始脚本执行失败: " + e.getMessage());
+                e.printStackTrace();
+            }
+        }
+
         if (countdownSeconds > 0) {
             scheduleCountdown(runGeneration, countdownSeconds);
         } else {
@@ -101,11 +113,13 @@ public final class AutomationEngine implements AutoCloseable {
     }
 
     public void stop() {
+        SendPlan planSnapshot;
         Listener listenerSnapshot;
         synchronized (this) {
             if (state == State.STOPPED) {
                 return;
             }
+            planSnapshot = activePlan;
             generation++;
             if (scheduledTask != null) {
                 scheduledTask.cancel(true);
@@ -116,6 +130,17 @@ public final class AutomationEngine implements AutoCloseable {
             state = State.STOPPED;
             listenerSnapshot = listener;
         }
+
+        // 执行结束脚本
+        if (planSnapshot != null && planSnapshot.endScript() != null && !planSnapshot.endScript().isEmpty()) {
+            try {
+                planSnapshot.endScript().execute();
+            } catch (Exception e) {
+                System.err.println("结束脚本执行失败: " + e.getMessage());
+                e.printStackTrace();
+            }
+        }
+
         listenerSnapshot.onStateChanged(State.STOPPED);
     }
 
@@ -173,6 +198,7 @@ public final class AutomationEngine implements AutoCloseable {
     private void sendOnce(long runGeneration) {
         String text;
         boolean restoreClipboard;
+        Script beforeEachScript;
         synchronized (this) {
             if (!isCurrent(runGeneration, State.RUNNING)) {
                 System.err.println("[DEBUG] sendOnce: not current generation or not running");
@@ -180,7 +206,18 @@ public final class AutomationEngine implements AutoCloseable {
             }
             text = source.next();
             restoreClipboard = activePlan.restoreClipboard();
+            beforeEachScript = activePlan.beforeEachScript();
             System.err.println("[DEBUG] sendOnce: preparing to send text, length=" + text.length());
+        }
+
+        // 执行每条消息前的脚本
+        if (beforeEachScript != null && !beforeEachScript.isEmpty()) {
+            try {
+                beforeEachScript.execute();
+            } catch (Exception e) {
+                System.err.println("消息前脚本执行失败: " + e.getMessage());
+                e.printStackTrace();
+            }
         }
 
         try {

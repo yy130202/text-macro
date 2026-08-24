@@ -47,6 +47,21 @@ public final class TextMacroApplication {
             loadWarning = "配置文件无法读取，已使用默认设置：\n" + readableMessage(exception);
         }
 
+        // 首次启动显示免责声明
+        if (!settings.disclaimerAccepted()) {
+            int result = showDisclaimer();
+            if (result != JOptionPane.YES_OPTION) {
+                System.exit(0);
+                return;
+            }
+            settings = settings.withDisclaimerAccepted(true);
+            try {
+                settingsStore.save(settings);
+            } catch (IOException e) {
+                System.err.println("Failed to save disclaimer acceptance: " + e.getMessage());
+            }
+        }
+
         MessageSender sender;
         try {
             if (settings.sendingMode() == SendingMode.TYPING) {
@@ -124,6 +139,27 @@ public final class TextMacroApplication {
         return message == null || message.isBlank()
                 ? error.getClass().getSimpleName()
                 : message;
+    }
+
+    private static int showDisclaimer() {
+        String disclaimer = "【免责声明】\n\n" +
+                "本软件仅供学习和研究使用，严禁用于任何违法用途。\n\n" +
+                "使用本软件即表示您同意以下条款：\n\n" +
+                "1. 本软件仅用于合法的自动化测试和效率提升目的\n" +
+                "2. 严禁将本软件用于垃圾信息发送、骚扰、诈骗等违法行为\n" +
+                "3. 请于下载后的 24 小时内删除，如需继续使用请自行承担风险\n" +
+                "4. 使用本软件造成的任何后果由使用者自行承担\n" +
+                "5. 开发者不对使用本软件产生的任何问题负责\n\n" +
+                "请谨慎使用，遵守当地法律法规和平台使用规则。\n\n" +
+                "是否同意以上条款并继续使用？";
+
+        return JOptionPane.showConfirmDialog(
+                null,
+                disclaimer,
+                "yy扣字v1 - 免责声明",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE
+        );
     }
 
     private static final class ListHolder {

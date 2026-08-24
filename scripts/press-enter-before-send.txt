@@ -1,0 +1,5 @@
+# 发送每条消息前按Enter键的脚本
+# Press Enter before sending each message
+
+key=ENTER
+delay=100

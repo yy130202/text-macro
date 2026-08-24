@@ -5,7 +5,7 @@ import java.util.Map;
 
 public final class I18n {
     private static final Map<String, String> ZH = Map.ofEntries(
-            Map.entry("app.title", "文本发送助手"),
+            Map.entry("app.title", "yy扣字v1"),
             Map.entry("mode.fixed", "刷屏模式"),
             Map.entry("mode.random", "随机列表"),
             Map.entry("hotkeys", "Insert 开始  ·  End 停止"),
@@ -85,7 +85,7 @@ public final class I18n {
     );
 
     private static final Map<String, String> EN = Map.ofEntries(
-            Map.entry("app.title", "Text Send Assistant"),
+            Map.entry("app.title", "yy kouzi v1"),
             Map.entry("mode.fixed", "Repeat"),
             Map.entry("mode.random", "Random list"),
             Map.entry("hotkeys", "Insert to start  ·  End to stop"),

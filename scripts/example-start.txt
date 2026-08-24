@@ -1,0 +1,10 @@
+# 开始发送前的准备脚本示例
+# This script runs once when automation starts
+
+# 按Alt+Tab切换到目标窗口
+key=ALT+TAB
+delay=500
+
+# 点击输入框区域(按Tab键)
+key=TAB
+delay=200

@@ -1,6 +1,8 @@
-# Text Macro - 文本自动发送工具
+# yy扣字 - 文本自动发送工具
 
 一个简单易用的文本自动发送工具，支持剪贴板模式和全局热键控制。
+
+**免责声明：此软件仅供学习交流使用，禁止用于任何违法用途。请于下载后的24小时内删除。**
 
 ## 功能特性
 
@@ -40,7 +42,7 @@ gradlew.bat fatJar
 ./gradlew fatJar
 ```
 
-生成的 JAR 文件位于 `build/libs/text-macro-1.0.0-all.jar`
+生成的 JAR 文件位于 `build/libs/yy-kouzi-1.0.0-all.jar`
 
 ## 配置文件
 

@@ -1,0 +1,11 @@
+# 结束发送后的清理脚本示例
+# This script runs once when automation stops
+
+# 按ESC键取消任何操作
+key=ESC
+delay=100
+
+# 清空输入框(全选并删除)
+key=CTRL+A
+delay=50
+key=DELETE

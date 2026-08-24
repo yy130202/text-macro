@@ -1,0 +1,3 @@
+@echo off
+echo Testing disclaimer functionality...
+java -jar build\libs\yy-kouzi-v1-1.0.0-all.jar

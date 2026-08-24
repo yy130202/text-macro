@@ -1,5 +1,7 @@
 package io.github.textmacro.model;
 
+import io.github.textmacro.automation.script.Script;
+
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Objects;
@@ -9,7 +11,10 @@ public record SendPlan(
         String fixedText,
         List<String> randomMessages,
         long intervalMillis,
-        boolean restoreClipboard
+        boolean restoreClipboard,
+        Script startScript,
+        Script beforeEachScript,
+        Script endScript
 ) {
     public SendPlan {
         mode = Objects.requireNonNull(mode, "mode");
@@ -29,9 +34,15 @@ public record SendPlan(
         if (mode == SendMode.FIXED && fixedText.isBlank()) {
             throw new IllegalArgumentException("fixed.empty");
         }
-        if (mode == SendMode.RANDOM && randomMessages.size() < 2) {
+        if ((mode == SendMode.RANDOM || mode == SendMode.LOOP) && randomMessages.size() < 2) {
             throw new IllegalArgumentException("random.tooFew");
         }
+    }
+
+    // 兼容旧代码的构造器
+    public SendPlan(SendMode mode, String fixedText, List<String> randomMessages,
+                    long intervalMillis, boolean restoreClipboard) {
+        this(mode, fixedText, randomMessages, intervalMillis, restoreClipboard, null, null, null);
     }
 
     public static SendPlan from(AppSettings settings) {
@@ -47,7 +58,10 @@ public record SendPlan(
                 settings.fixedText(),
                 List.copyOf(distinctMessages),
                 settings.intervalMillis(),
-                settings.restoreClipboard()
+                settings.restoreClipboard(),
+                settings.startScript(),
+                settings.beforeEachScript(),
+                settings.endScript()
         );
     }
 }
