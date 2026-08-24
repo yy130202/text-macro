@@ -1,0 +1,9 @@
+target/
+build/
+.gradle/
+.idea/
+*.iml
+*.log
+*.hprof
+hs_err_pid*
+dependency-reduced-pom.xml
